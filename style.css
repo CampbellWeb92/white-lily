@@ -245,7 +245,12 @@ h3 { margin-bottom: 12px; font-size: 1.35rem; }
 .trust-item span { display: block; margin-top: 4px; color: var(--muted); font-size: 0.86rem; }
 
 .section { padding: clamp(72px, 9vw, 120px) 0; }
-.section-white { color: #29282a; background: rgba(250,247,241,0.92); }
+.section-white {
+  color: #29282a;
+  background:
+    linear-gradient(rgba(255, 253, 248, 0.79), rgba(250, 247, 241, 0.88)),
+    url("images/lily-background.webp") center / cover no-repeat fixed;
+}
 .section-dark { color: white; background: #111113; }
 .section-dark h2 { color: white; }
 .section-intro { max-width: 690px; margin-bottom: 38px; }
@@ -256,7 +261,16 @@ h3 { margin-bottom: 12px; font-size: 1.35rem; }
 .section-intro.center .gold-rule { margin-inline: auto; }
 
 .split { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: clamp(42px, 7vw, 90px); align-items: center; }
-.image-frame { position: relative; min-height: 520px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.image-frame {
+  position: relative;
+  min-height: 520px;
+  border: 1px solid rgba(241, 214, 141, 0.38);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.34),
+    0 0 38px rgba(216, 179, 90, 0.17);
+}
 .image-frame::after { content: ""; position: absolute; inset: 18px; border: 1px solid rgba(255,255,255,0.38); border-radius: calc(var(--radius) - 7px); pointer-events: none; }
 .image-frame img { width: 100%; height: 100%; min-height: 520px; object-fit: cover; }
 .copy p { color: #5c5853; }
@@ -269,10 +283,17 @@ h3 { margin-bottom: 12px; font-size: 1.35rem; }
   border-radius: var(--radius);
   color: white;
   background: var(--panel);
-  box-shadow: 0 18px 48px rgba(0,0,0,0.18);
+  box-shadow:
+    0 18px 48px rgba(0,0,0,0.18),
+    0 0 32px rgba(216,179,90,0.10);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.card:hover { transform: translateY(-6px); box-shadow: 0 28px 58px rgba(0,0,0,0.28); }
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 28px 58px rgba(0,0,0,0.28),
+    0 0 42px rgba(216,179,90,0.17);
+}
 .card-media { aspect-ratio: 4 / 3; overflow: hidden; }
 .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
 .card:hover .card-media img { transform: scale(1.045); }
@@ -398,6 +419,88 @@ h3 { margin-bottom: 12px; font-size: 1.35rem; }
 .footer-links a:hover { color: var(--gold-light); }
 .footer-bottom { margin-top: 38px; padding-top: 21px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; gap: 20px; font-size: 0.8rem; }
 
+
+/* Decorative background treatment: floral light sections and subtle gold glitter. */
+.hero,
+.page-hero,
+.section,
+.trust-strip,
+.cta-band,
+.site-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero > *,
+.page-hero > *,
+.section > *,
+.trust-strip > *,
+.cta-band > *,
+.site-footer > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero::after,
+.page-hero::after,
+.section::after,
+.trust-strip::after,
+.cta-band::after,
+.site-footer::after {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.24;
+  background-image:
+    radial-gradient(circle, rgba(255, 233, 170, 0.96) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(216, 179, 90, 0.72) 0 1.2px, transparent 2px),
+    radial-gradient(circle, rgba(255, 248, 218, 0.82) 0 0.8px, transparent 1.5px);
+  background-size: 210px 210px, 330px 330px;
+  background-position: 20px 30px, 120px 90px;
+  filter: drop-shadow(0 0 4px rgba(216, 179, 90, 0.45));
+   animation: minimal-glitter 35s ease-in-out infinite alternate;
+}
+
+.section-white::after {
+  opacity: 0.13;
+  background-image:
+    radial-gradient(circle, rgba(197, 148, 43, 0.78) 0 1px, transparent 1.9px),
+    radial-gradient(circle, rgba(238, 196, 91, 0.64) 0 1.2px, transparent 2px),
+    radial-gradient(circle, rgba(255, 220, 130, 0.72) 0 0.8px, transparent 1.5px);
+}
+
+.image-frame,
+.card,
+.team-card,
+.slider,
+.contact-card,
+.form-card,
+.hours-card {
+  position: relative;
+  z-index: 1;
+}
+
+.card-media,
+.team-photo,
+.slider {
+  box-shadow: 0 0 28px rgba(216, 179, 90, 0.12);
+}
+
+@keyframes minimal-glitter {
+  from {
+    opacity: 0.07;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0.13;
+    transform: translateY(-5px);
+  }
+}
+
 [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
 [data-reveal].is-visible { opacity: 1; transform: none; }
 
@@ -439,6 +542,7 @@ h3 { margin-bottom: 12px; font-size: 1.35rem; }
 
 @media (max-width: 650px) {
   body { background-attachment: scroll; }
+  .section-white { background-attachment: scroll; background-position: center top; }
   .container, .hero-content, .slider-shell { width: min(100% - 28px, 1120px); }
   .brand-name { font-size: 1.02rem; letter-spacing: 0.08em; }
   .menu-toggle { padding-inline: 13px; }
