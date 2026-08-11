@@ -299,6 +299,24 @@ h3 { margin-bottom: 12px; font-size: 1.35rem; }
 .card:hover .card-media img { transform: scale(1.045); }
 .card-body { padding: 27px; }
 .card-body h3 { color: var(--gold-light); }
+.card-body .treatment-price {
+  min-height: 0;
+  margin: -2px 0 15px;
+  color: #fff;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.card-body .treatment-price span {
+  margin-right: 5px;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
 .card-body p { min-height: 5.1em; margin: 0; color: #d7d1c8; font-size: 0.94rem; }
 .card-link { display: inline-flex; margin-top: 21px; color: var(--gold-light); font-weight: 800; text-decoration: none; }
 .card-link::after { content: "→"; margin-left: 8px; transition: transform 0.2s ease; }
