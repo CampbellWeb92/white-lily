@@ -317,6 +317,37 @@ h3 { margin-bottom: 12px; font-size: 1.35rem; }
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
+
+.treatment-prices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 3px 0 18px;
+}
+.treatment-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 11px;
+  border: 1px solid rgba(216,179,90,0.22);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.035);
+}
+.treatment-price-row span {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.treatment-price-row strong {
+  color: #fff;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.88rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
 .card-body p { min-height: 5.1em; margin: 0; color: #d7d1c8; font-size: 0.94rem; }
 .card-link { display: inline-flex; margin-top: 21px; color: var(--gold-light); font-weight: 800; text-decoration: none; }
 .card-link::after { content: "→"; margin-left: 8px; transition: transform 0.2s ease; }
@@ -559,6 +590,7 @@ h3 { margin-bottom: 12px; font-size: 1.35rem; }
 }
 
 @media (max-width: 650px) {
+  .treatment-prices { grid-template-columns: 1fr; }
   body { background-attachment: scroll; }
   .section-white { background-attachment: scroll; background-position: center top; }
   .container, .hero-content, .slider-shell { width: min(100% - 28px, 1120px); }

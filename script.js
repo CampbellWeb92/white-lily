@@ -113,6 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'Hello White Lily, I would like to request an appointment.',
       `Name: ${data.get('name')}`,
       `Service: ${data.get('service')}`,
+      `Duration: ${data.get('duration') || 'Not selected'}`,
       `Preferred date: ${data.get('date') || 'Flexible'}`,
       `Message: ${data.get('message') || 'No additional message'}`
     ].join('\n');
