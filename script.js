@@ -135,3 +135,15 @@ document.addEventListener('DOMContentLoaded', () => {
     revealItems.forEach((item) => item.classList.add('is-visible'));
   }
 });
+
+// Keep links, form fields, text selection and gallery swipes usable.
+const protectedMedia = 'img, .brand, .image-frame, .card-media, .team-photo, .slide, .hero, .page-hero, .section-white';
+for (const type of ['contextmenu', 'dragstart']) {
+  document.addEventListener(type, event => {
+    const target = event.target;
+    if (!target.closest(protectedMedia)) return;
+    if (target.closest('a:not(.brand), button, input, textarea, select, [contenteditable]')) return;
+    if (type === 'contextmenu' && window.getSelection()?.toString()) return;
+    event.preventDefault();
+  }, true);
+}

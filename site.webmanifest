@@ -4,8 +4,8 @@
   "description": "Restorative massage treatments in an elegant, tranquil setting.",
   "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#0c0c0d",
-  "theme_color": "#0c0c0d",
+  "background_color": "#201f1d",
+  "theme_color": "#201f1d",
   "icons": [
     { "src": "favicon.png", "sizes": "64x64", "type": "image/png" },
     { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
